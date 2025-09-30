@@ -1,9 +1,7 @@
-// authorization.cpp
 #include <iostream>
 #include <string>
 using namespace std;
 
-// Step 1: User struct with role
 struct User {
     string username;
     string password;
@@ -18,7 +16,6 @@ struct User {
     }
 };
 
-// Helper function to find user
 User* findUser(User* head, const string& username) {
     User* current = head;
     while (current != nullptr) {
@@ -30,10 +27,9 @@ User* findUser(User* head, const string& username) {
     return nullptr;
 }
 
-// Step 2: Updated insertUser function
 bool insertUser(User*& head, const string& username, const string& password, const string& role = "viewer") {
     if (findUser(head, username) != nullptr) {
-        return false; // User already exists
+        return false;
     }
     
     User* newUser = new User(username, password, role);
@@ -42,7 +38,6 @@ bool insertUser(User*& head, const string& username, const string& password, con
     return true;
 }
 
-// Step 3: Authorization function
 bool authorize(User* head, const string& username, const string& action) {
     User* user = findUser(head, username);
     if (user == nullptr) return false;
@@ -55,19 +50,15 @@ bool authorize(User* head, const string& username, const string& action) {
         return (action == "view");
     }
     
-    return false; // Unknown role
+    return false;
 }
 
-// Test function to demonstrate functionality
 void testAuthorization() {
     User* head = nullptr;
-    
-    // Add test users
     insertUser(head, "alice", "pass1", "admin");
     insertUser(head, "bob", "pass2", "editor");
     insertUser(head, "charlie", "pass3", "viewer");
     
-    // Test authorization
     cout << "Alice (admin) can delete: " << authorize(head, "alice", "delete") << endl;
     cout << "Bob (editor) can edit: " << authorize(head, "bob", "edit") << endl;
     cout << "Charlie (viewer) can edit: " << authorize(head, "charlie", "edit") << endl;
